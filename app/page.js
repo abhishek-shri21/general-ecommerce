@@ -1,66 +1,58 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import Link from 'next/link';
+import ProductCard from '../components/ProductCard';
+import { getTrendingProducts } from './data/products';
 
 export default function Home() {
+  const trendingProducts = getTrendingProducts();
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.js file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div>
+      {/* Hero Section */}
+      <section style={{ 
+        minHeight: '70vh', 
+        display: 'flex', 
+        alignItems: 'center', 
+        justifyContent: 'center',
+        background: 'linear-gradient(135deg, var(--primary-color), var(--secondary-color))',
+        color: 'white',
+        textAlign: 'center',
+        padding: '0 1.5rem',
+        clipPath: 'polygon(0 0, 100% 0, 100% 90%, 0 100%)',
+        marginBottom: '4rem'
+      }}>
+        <div style={{ maxWidth: '800px' }}>
+          <h1 style={{ fontSize: '3.5rem', fontWeight: 'bold', marginBottom: '1rem', color: 'white' }}>
+            Elevate Your Lifestyle
+          </h1>
+          <p style={{ fontSize: '1.25rem', marginBottom: '2rem', opacity: 0.9 }}>
+            Discover the finest selection of premium clothing, cutting-edge electronics, and modern home essentials all in one place.
           </p>
+          <div className="flex justify-center gap-4">
+            <Link href="/products?category=Clothing">
+              <button className="btn" style={{ backgroundColor: 'white', color: 'var(--primary-color)' }}>Shop Clothing</button>
+            </Link>
+            <Link href="/products?category=Electronics">
+              <button className="btn" style={{ backgroundColor: 'transparent', border: '2px solid white', color: 'white' }}>Shop Tech</button>
+            </Link>
+          </div>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* Trending Products */}
+      <section className="container">
+        <div className="flex justify-between items-center" style={{ marginBottom: '2rem' }}>
+          <h2 style={{ fontSize: '2rem', fontWeight: 'bold' }}>Trending Now</h2>
+          <Link href="/products" className="text-gradient" style={{ fontWeight: '600' }}>
+            View All →
+          </Link>
         </div>
-      </main>
+        
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {trendingProducts.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
+        </div>
+      </section>
     </div>
   );
 }
